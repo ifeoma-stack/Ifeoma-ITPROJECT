@@ -1,19 +1,15 @@
-const menu = document.querySelector(".menu");
-const navLinks = document.querySelector(".nav-links");
+function showMessage(projectName) {
+    alert(`Thank you for viewing ${projectName}! More details will be added soon.`);
+}
 
-menu.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href'))
+            .scrollIntoView({
+                behavior: 'smooth'
+            });
+    });
 });
-
-window.addEventListener("scroll", () => {
-    const nav = document.querySelector("nav");
-
-    if (window.scrollY > 50) {
-        nav.style.boxShadow = "0 5px 15px rgba(0,0,0,0.3)";
-    } else {
-        nav.style.boxShadow = "none";
-    }
-});
-
-// Personalized page title
-document.title = "Jennifer I. Onwumere | Developer Portfolio";
